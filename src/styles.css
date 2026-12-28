@@ -30,8 +30,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2}
 h2{font-size:clamp(28px,3.2vw,40px);margin:8px 0 0}
 h3{font-size:19px}
-html.menu-open{overflow:hidden}
-.menu-open .hdr{z-index:95;background:transparent;box-shadow:none;backdrop-filter:none}
 
 .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--bronze);font-weight:500;font-size:14px}
 .sec-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
@@ -84,24 +82,6 @@ html.menu-open{overflow:hidden}
 .hdr-cta i{width:8px;height:8px;border-radius:50%;background:#2fbf71;position:relative}
 .hdr-cta i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #2fbf71;animation:ping 1.8s ease-out infinite}
 @keyframes ping{from{scale:1;opacity:1}to{scale:1.9;opacity:0}}
-.burger{width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);display:grid;place-content:center;gap:5px;position:relative;z-index:95}
-.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .4s var(--ease),opacity .3s}
-.menu-open .burger{background:var(--bronze)}
-.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.menu-open .burger span:nth-child(2){opacity:0}
-.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}
-.drawer.open{pointer-events:auto}
-.drawer-bg{position:absolute;inset:0;background:#1B171466;opacity:0;transition:opacity .5s}
-.drawer.open .drawer-bg{opacity:1}
-.drawer-in{position:absolute;top:0;right:0;bottom:0;width:min(380px,88vw);background:var(--ivory);padding:110px 34px 40px;display:flex;flex-direction:column;gap:4px;
-  transform:translateX(100%);transition:transform .6s cubic-bezier(.77,0,.18,1);border-left:1px solid var(--line)}
-.drawer.open .drawer-in{transform:none}
-.drawer-in>a{opacity:0;translate:40px 0;transition:opacity .5s,translate .6s var(--ease),color .3s}
-.drawer.open .drawer-in>a{opacity:1;translate:0 0;transition-delay:calc(.15s + var(--i) * .06s)}
-.drawer-in>a{font:600 28px/1.55 var(--display);color:var(--ink)}
-.drawer-in>a:hover{color:var(--bronze-d)}
-.drawer-in .drawer-cta{margin-top:24px;display:inline-flex;align-items:center;gap:10px;font:600 15px var(--sans);background:var(--ink);color:#fff;border-radius:999px;padding:14px 22px;align-self:flex-start}
 
 /* =====================================================================
    HERO  (cream stage, bronze rings, portrait, dark name panel)
@@ -625,7 +605,6 @@ html.lenis,html.lenis body{height:auto}
   .steps{grid-template-columns:repeat(3,1fr)}
 }
 @media (min-width:1000px){
-  .burger{display:none}
   .pnav{display:flex}
   .about-in{grid-template-columns:1.05fr .95fr;gap:80px}
   .stats-box{padding:44px 44px;grid-template-columns:1fr 240px;align-items:center;gap:44px}
@@ -730,6 +709,51 @@ html.lenis,html.lenis body{height:auto}
 @media (min-width:900px){
   .mycard{grid-template-columns:.8fr 1.2fr;padding:44px 50px;gap:50px}
 }
+
+
+/* =====================================================================
+   APP SHELL  (phones and tablets): no top bar, native-style tab bar
+   at the bottom edge. Desktop keeps the top nav.
+   ===================================================================== */
+.tabbar{position:fixed;z-index:85;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(6,1fr);
+  padding:6px max(4px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-right));
+  background:#100C09f7;border-top:1px solid #E8C9A21f;box-shadow:0 -14px 34px -20px #000c;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the active marker: a short bronze line on the top edge that slides between tabs */
+.tb-pill{position:absolute;top:-1px;left:max(4px,env(safe-area-inset-left));width:calc((100% - 2 * max(4px,env(safe-area-inset-left))) / 6);height:2px;
+  translate:calc(var(--ix,0) * 100%) 0;transition:translate .5s cubic-bezier(.3,1.25,.5,1);pointer-events:none}
+.tb-pill::before{content:"";position:absolute;left:50%;top:0;width:30px;height:2px;margin-left:-15px;border-radius:2px;background:#E2B482;box-shadow:0 0 12px 1px #E2B48299}
+.tabbar a{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:52px;color:#EADBC68c;transition:color .3s}
+.tabbar a i{display:grid;place-items:center;height:24px}
+.tabbar a span{font-size:10.5px;font-weight:500;line-height:1.1;letter-spacing:.02em}
+.tabbar a.on{color:#fff}
+.tabbar a.on svg{color:#E2B482}
+.tabbar a.on span{font-weight:600}
+.tabbar a svg{transition:scale .2s,color .3s}
+.tabbar a:active svg{scale:.86}
+@media (max-width:999px){
+  .hdr{display:none}
+  .hx-in{padding-top:calc(34px + env(safe-area-inset-top))}
+  .foot-low{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+}
+@media (max-width:360px){.tabbar a span{font-size:9.5px;letter-spacing:0}}
+@media (min-width:640px) and (max-width:999px){.tabbar{padding-left:calc(50% - 300px);padding-right:calc(50% - 300px)}.tb-pill{left:calc(50% - 300px);width:100px}}
+
+/* ---- phones and tablets: app-style top bar over the cream hero ---- */
+.hx-appbar{display:none}
+@media (max-width:999px){
+  .hx-appbar{display:flex;position:absolute;z-index:4;left:0;right:0;top:0;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 18px 0}
+  .hx-ab-id{display:flex;align-items:center;gap:11px;color:var(--ink);min-width:0}
+  .hx-ab-av{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#FBF4EA,#D6B48A);box-shadow:0 0 0 1.5px var(--bronze),0 8px 18px -10px #4E3520}
+  .hx-ab-av img{width:140%;height:auto;max-width:none;margin:1px 0 0 -20%}
+  .hx-ab-id b{display:block;font:600 15px/1.15 var(--display);letter-spacing:.05em;white-space:nowrap}
+  .hx-ab-id small{display:block;margin-top:3px;font-size:11px;color:var(--bronze-d);white-space:nowrap}
+  .hx-ab-wa{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#7E5534,#B9855A 60%,#9A6B43);color:#fff;box-shadow:0 10px 20px -10px #7E5534}
+  .fx .hx-appbar{animation:fadein .8s calc(.2s + var(--intro)) both}
+  .hx-in{padding-top:calc(96px + env(safe-area-inset-top))}
+}
+
+@media (min-width:1000px){.tabbar{display:none}}
 
 /* off-screen sections stop their looping animations (set by fx.js) */
 .idle *,.idle *::before,.idle *::after{animation-play-state:paused!important}

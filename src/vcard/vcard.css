@@ -108,6 +108,17 @@ html.print,html.print body{background:#fff}
 .vc-brand span{width:42px;height:42px;border-radius:50%;border:1px solid var(--bronze);display:grid;place-items:center;font-size:14px;color:var(--bronze-d);background:#fff}
 .vc-back{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--bronze);padding-bottom:2px}
 .vc-back:hover{color:var(--bronze-d)}
+.vc-brand,.vc-back{white-space:nowrap}
+.vc-back em{font-style:normal}
+.vc-back span{display:none}
+@media (max-width:560px){
+  .vc-top{padding:18px 0;gap:12px}
+  .vc-brand{font-size:15px;gap:10px}
+  .vc-brand span{width:38px;height:38px;font-size:13px}
+  .vc-back{font-size:11px}
+  .vc-back em{display:none}
+  .vc-back span{display:inline}
+}
 .vc-hero{display:grid;gap:50px;align-items:center;padding:40px 0 70px}
 .vc-kick{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--bronze-d)}
 .vc-kick i{width:34px;height:1px;background:var(--bronze)}

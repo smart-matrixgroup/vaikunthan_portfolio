@@ -181,13 +181,13 @@ export default function VCard() {
     <main className="vc">
       <header className="vc-top">
         <a className="vc-brand" href="/"><span>KV</span>K. Vaikunthan</a>
-        <a className="vc-back" href="/">Back to portfolio</a>
+        <a className="vc-back" href="/"><span aria-hidden="true">&larr; </span><em>Back to </em>portfolio</a>
       </header>
 
       <section className="vc-hero">
         <div className="vc-copy">
-          <p className="vc-kick"><i />Visiting card</p>
-          <h1>Ready to print</h1>
+          <p className="vc-kick"><i />Ready to print</p>
+          <h1>Visiting card</h1>
           <p className="vc-lead">Two designs, both in espresso and bronze. The QR code opens the digital card so people can save the contact in one tap.</p>
           <div className="vc-tabs" role="tablist" aria-label="Card design">
             {DESIGNS.map(x => <button key={x.id} role="tab" aria-selected={x.id === d.id} className={x.id === d.id ? 'on' : ''} onClick={() => { setId(x.id); setBack(false) }}>{x.label}</button>)}

@@ -10,7 +10,9 @@ export let lenis = null
 export function scrollToId(id) {
   const el = document.getElementById(id)
   if (!el) return
-  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : -72, duration: 1.4 })
+  // desktop has a fixed 72px top bar; phones have none
+  const top = window.innerWidth >= 1000 ? -72 : -8
+  if (lenis) lenis.scrollTo(el, { offset: id === 'home' ? 0 : top, duration: 1.4 })
   else el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' })
 }
 

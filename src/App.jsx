@@ -28,6 +28,7 @@ const sai = f => img(`sai/${f}`)
 const HELLO = 'Hello Mr. Vaikunthan, I would like to talk about Dubai property.'
 
 const nav = [['home', 'Home'], ['about', 'About'], ['services', 'Services'], ['projects', 'Projects'], ['ventures', 'Ventures'], ['contact', 'Contact']]
+const navIcon = { home: 'home', about: 'user', services: 'key', projects: 'building', ventures: 'grid', contact: 'phone' }
 
 const pillars = [
   ['Trusted expertise', 'A decade in the UAE market.', 'shield'],
@@ -128,6 +129,8 @@ const P = {
   plane: 'M10 14L3 11l1.5-1.5 7 1L16 6a2 2 0 013 3l-4.5 4.5 1 7L14 22l-3-7z',
   save: 'M12 3v12M7 10l5 5 5-5M5 21h14',
   x: 'M6 6l12 12M18 6L6 18',
+  user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.5-6 8-6s8 2 8 6',
+  grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
   zoom: 'M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5M11 8v6M8 11h6',
   sound: 'M4 9h4l5-4v14l-5-4H4zM16 9a4 4 0 010 6M19 6a8 8 0 010 12',
   mute: 'M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6',
@@ -227,20 +230,12 @@ function Preloader() {
    ===================================================================== */
 function Header({ active }) {
   const [solid, setSolid] = useState(false)
-  const [open, setOpen] = useState(false)
   useEffect(() => {
     const f = () => setSolid(window.scrollY > 40)
     f(); window.addEventListener('scroll', f, { passive: true })
     return () => window.removeEventListener('scroll', f)
   }, [])
-  useEffect(() => {
-    document.documentElement.classList.toggle('menu-open', open)
-    if (open) lenis?.stop(); else lenis?.start()
-    const k = e => e.key === 'Escape' && setOpen(false)
-    window.addEventListener('keydown', k)
-    return () => window.removeEventListener('keydown', k)
-  }, [open])
-  const go = id => { setOpen(false); scrollToId(id) }
+  const go = id => scrollToId(id)
   return (
     <>
       <header className={`hdr ${solid ? 'solid' : ''}`}>
@@ -253,16 +248,17 @@ function Header({ active }) {
             {nav.map(([id, l]) => <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} onClick={e => { e.preventDefault(); go(id) }}>{l}</a>)}
           </nav>
           <a className="hdr-cta" href={wa(PHONE_UAE, HELLO)} target="_blank" rel="noreferrer"><i />Let&rsquo;s talk</a>
-          <button className="burger" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(o => !o)}><span /><span /><span /></button>
         </div>
       </header>
-      <div className={`drawer ${open ? 'open' : ''}`} aria-hidden={!open}>
-        <div className="drawer-bg" onClick={() => setOpen(false)} />
-        <nav className="drawer-in" aria-label="Menu">
-          {nav.map(([id, l], i) => <a key={id} href={`#${id}`} style={{ '--i': i }} tabIndex={open ? 0 : -1} onClick={e => { e.preventDefault(); go(id) }}>{l}</a>)}
-          <a className="drawer-cta" style={{ '--i': nav.length }} tabIndex={open ? 0 : -1} href={wa(PHONE_UAE, HELLO)} target="_blank" rel="noreferrer"><Icon n="wa" s={18} /> WhatsApp me</a>
-        </nav>
-      </div>
+      {/* phones and tablets: app-style bar at the bottom instead of a top menu */}
+      <nav className="tabbar" aria-label="Sections" style={{ '--ix': Math.max(0, nav.findIndex(([id]) => id === active)) }}>
+        <i className="tb-pill" aria-hidden="true" />
+        {nav.map(([id, l]) => (
+          <a key={id} href={`#${id}`} className={active === id ? 'on' : ''} aria-current={active === id ? 'location' : undefined} onClick={e => { e.preventDefault(); go(id) }}>
+            <i><Icon n={navIcon[id]} s={21} w={1.7} /></i><span>{l}</span>
+          </a>
+        ))}
+      </nav>
     </>
   )
 }
@@ -298,12 +294,20 @@ function Hero() {
   return (
     <section id="home" className="hero" onPointerMove={trackPointer} onPointerLeave={resetPointer}>
       <div className="hx-rail" aria-hidden="true"><i /><span>25.2048° N, 55.2708° E</span><i /></div>
+      {/* phones: app-style top bar (avatar, name, WhatsApp); desktop uses the header */}
+      <div className="hx-appbar">
+        <a className="hx-ab-id" href="#about" onClick={e => { e.preventDefault(); scrollToId('about') }}>
+          <span className="hx-ab-av"><img src={img('person.webp')} alt="" width="949" height="760" /></span>
+          <span><b>K. Vaikunthan</b><small>SAI Properties FZ-LLC &middot; Dubai</small></span>
+        </a>
+        <a className="hx-ab-wa" href={wa(PHONE_UAE, HELLO)} target="_blank" rel="noreferrer" aria-label="WhatsApp K. Vaikunthan"><Icon n="wa" s={20} /></a>
+      </div>
       <div className="wrap hx-in">
         <div className="hx-txt">
           <p className="hx-kick"><i />Dubai real estate advisor</p>
           <h1 className="hx-h1">
-            <span className="ln gold hx-nm"><span>K. Vaikunthan</span></span>
-            <span className="ln"><span>Your key to Dubai&rsquo;s</span></span>
+            <span className="ln gold hx-nm"><span>K. Vaikunthan</span></span>{' '}
+            <span className="ln"><span>Your key to Dubai&rsquo;s</span></span>{' '}
             <span className="ln"><span>finest addresses.</span></span>
           </h1>
           <i className="hx-rule" aria-hidden="true" />
